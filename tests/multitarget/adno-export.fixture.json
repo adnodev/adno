@@ -39,7 +39,7 @@
                         "selector": {
                             "type": "FragmentSelector",
                             "conformsTo": "http://www.w3.org/TR/media-frags/",
-                            "value": "xywh=pixel:20,20,120,40"
+                            "value": "xywh=20,20,120,40"
                         }
                     },
                     {
@@ -47,7 +47,7 @@
                         "selector": {
                             "type": "FragmentSelector",
                             "conformsTo": "http://www.w3.org/TR/media-frags/",
-                            "value": "xywh=pixel:20,90,150,45"
+                            "value": "xywh=20,90,150,45"
                         }
                     }
                 ]

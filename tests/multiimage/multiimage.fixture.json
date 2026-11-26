@@ -61,7 +61,7 @@
                 "selector": {
                     "type": "FragmentSelector",
                     "conformsTo": "http://www.w3.org/TR/media-frags/",
-                    "value": "xywh=pixel:10,10,80,60"
+                    "value": "xywh=10,10,80,60"
                 }
             }
         },
@@ -86,7 +86,7 @@
                 "selector": {
                     "type": "FragmentSelector",
                     "conformsTo": "http://www.w3.org/TR/media-frags/",
-                    "value": "xywh=pixel:20,20,60,90"
+                    "value": "xywh=20,20,60,90"
                 }
             }
         },
@@ -112,7 +112,7 @@
                     "selector": {
                         "type": "FragmentSelector",
                         "conformsTo": "http://www.w3.org/TR/media-frags/",
-                        "value": "xywh=pixel:200,150,120,90"
+                        "value": "xywh=200,150,120,90"
                     }
                 },
                 {
@@ -120,7 +120,7 @@
                     "selector": {
                         "type": "FragmentSelector",
                         "conformsTo": "http://www.w3.org/TR/media-frags/",
-                        "value": "xywh=pixel:40,300,100,120"
+                        "value": "xywh=40,300,100,120"
                     }
                 }
             ]

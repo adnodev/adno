@@ -58,7 +58,7 @@ test.describe('Editing a project made of several images', () => {
         await page.locator('[data-image-index="1"]').click();
 
         await expect(page.locator('.filmstrip-count')).toHaveText('2/2');
-        expect((await drawnIds(page)).sort()).toEqual(['#zone-both#t:1', '#zone-verso']);
+        await expect.poll(async () => (await drawnIds(page)).sort()).toEqual(['#zone-both#t:1', '#zone-verso']);
     });
 
     test('the arrow keys walk through the images', async ({ page }) => {

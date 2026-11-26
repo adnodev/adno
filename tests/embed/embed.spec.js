@@ -9,20 +9,28 @@ const canvas = require('../multitarget/multitarget.fixture.json');
 const PROJECT_URL = 'http://localhost:1234/embed-project.json';
 const IMAGE = Buffer.from(canvas.img_url.split(',')[1], 'base64');
 
+const SHEET = {
+    contentType: 'image/png',
+    body: IMAGE
+};
+
+const LARGE_SHEET = {
+    contentType: 'image/svg+xml',
+    body: '<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1600"><rect width="2400" height="1600" fill="#ccc"/></svg>'
+};
+
 /**
  * @param {import('@playwright/test').Page} page
  * @param {string=} params
+ * @param {{ contentType: string, body: string | Buffer }=} sheet
  */
-async function openEmbed(page, params = '') {
+async function openEmbed(page, params = '', sheet = SHEET) {
     await page.route(PROJECT_URL, route => route.fulfill({
         contentType: 'application/json',
         body: JSON.stringify(project)
     }));
 
-    await page.route(project.source, route => route.fulfill({
-        contentType: 'image/png',
-        body: IMAGE
-    }));
+    await page.route(project.source, route => route.fulfill(sheet));
 
     await page.goto(`${BASE_URL}/#/embed?url=${encodeURIComponent(PROJECT_URL)}${params}`);
     await page.waitForSelector('.a9s-annotation', { timeout: 30000 });
@@ -78,7 +86,7 @@ test.describe('The embedded viewer, served offline', () => {
     });
 
     test('frames the selected annotation', async ({ page }) => {
-        await openEmbed(page);
+        await openEmbed(page, '', LARGE_SHEET);
 
         const zone = page.locator('.a9s-annotation').first();
         const width = () => zone.evaluate(node => node.getBoundingClientRect().width);
